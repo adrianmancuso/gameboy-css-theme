@@ -94,48 +94,49 @@ input[type="submit"]:active, input[type="button"]:active, button:active { transf
 #header {
   position: relative;
   margin: 12px 4px 16px;
-  padding: 10px 12px;
+  padding: 8px 12px;
   background: var(--head);
   color: var(--on-head);
   box-shadow: var(--edge);
-  display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 16px;
+  /* like the site's own header: logo left; account + inbox strip; full-width menu; search beside stats */
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 16px;
+  grid-template-areas: "logo user user" "logo menu menu" "logo search stats" "logo alerts major";
 }
-#header > * { grid-column: 1 / -1; }
-#header > #logo, #header > #userinfo { grid-column: auto; }
 #header a { color: var(--on-head); }
 #header a:hover { background: var(--on-head); color: var(--head); }
-#logo { margin: 0; }
-#logo a { display: block; font: calc(16px * var(--ds)) var(--display); }
+#logo { grid-area: logo; margin: 0; align-self: stretch; display: flex; align-items: center; }
+#logo a { display: block; font: calc(22px * var(--ds)) var(--display); }
 #logo a:empty::before { content: "\25B2"; } /* logo link has no text; give it a glyph */
 
-/* user info: four lists on two rows: account + inbox links, then stats + upload links */
-#userinfo { font: calc(9px * var(--ds))/1.9 var(--display); display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 24px; }
+#userinfo { display: contents; font: calc(9px * var(--ds))/1.7 var(--display); }
 #userinfo ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 12px; }
-#userinfo_username { order: 1; } #userinfo_minor { order: 2; justify-content: flex-end; }
-#userinfo_stats { order: 3; } #userinfo_major { order: 4; justify-content: flex-end; }
-#userinfo_minor { font-size: .85em; }
+/* shortcut: username and inbox links share one row and would overlap below ~760px wide; the mobile layout stacks them first */
+#userinfo_username { grid-area: user; justify-self: start; }
+#userinfo_minor { grid-area: user; justify-self: end; justify-content: flex-end; font-size: .85em; }
+#userinfo_stats { grid-area: stats; max-width: 320px; justify-content: flex-end; font-size: .85em; }
+#userinfo_major { grid-area: major; justify-content: flex-end; }
 #userinfo .stat, #userinfo_stats li { color: var(--dim); }
 
 /* main menu */
-#menu { clear: both; margin-top: 6px; border-top: 4px solid var(--mid); padding-top: 6px; }
-#menu ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
-#menu li a { display: block; padding: 6px 8px; font: calc(10px * var(--ds)) var(--display); text-transform: uppercase; }
+#menu { grid-area: menu; border-top: 3px solid var(--mid); border-bottom: 3px solid var(--mid); padding: 2px 0; }
+#menu ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px; }
+#menu li a { display: block; padding: 4px 7px; font: calc(10px * var(--ds)) var(--display); text-transform: uppercase; }
 #menu li a:hover::before { content: "\25B6"; margin-right: 4px; }
 #index #nav_index a, #torrents #nav_torrents a, #collage #nav_collages a, #requests #nav_requests a,
 #forums #nav_forums a, #top10 #nav_top10 a, #rules #nav_rules a, #wiki #nav_wiki a, #staff #nav_staff a,
 #chat #nav_irc a { background: var(--dim); color: var(--head); }
 
 /* alerts */
-#alerts { margin-top: 6px; }
+#alerts { grid-area: alerts; }
 .alertbar { display: inline-block; margin: 4px 8px 0 0; padding: 4px 8px; background: var(--dim); color: var(--head); font: calc(9px * var(--ds)) var(--display); }
 #header .alertbar a { color: var(--head); }
 
 /* search bars */
-#searchbars { margin-top: 8px; }
+#searchbars { grid-area: search; }
 #searchbars ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; }
 #searchbars li { position: relative; }
 #searchbars form { display: inline; }
-#searchbars input { width: 110px; margin: 4px; }
+#searchbars input { width: 96px; margin: 3px; padding-top: 2px; padding-bottom: 2px; }
 #searchbars ul li ul { display: block; position: absolute; top: 100%; left: 0; z-index: 1000; min-width: 220px;
   background: var(--bg); box-shadow: var(--edge); white-space: nowrap; }
 #searchbars ul li ul li { display: block; padding: 3px 6px; color: var(--ink); }
@@ -242,6 +243,9 @@ ul.collage_images img { width: 130px; height: 130px; object-fit: cover; }
 /* narrow screens: stack the columns */
 @media (max-width: 800px) {
   .main_column, .sidebar { float: none; width: auto; }
+  #header { display: block; }
+  #userinfo_stats { max-width: none; }
+  #userinfo_stats, #userinfo_major, #userinfo_minor { justify-content: flex-start; }
 }
 /* Game Boy berry: a four-tone purple screen, pixel fonts, LCD scanlines. */
 :root {
