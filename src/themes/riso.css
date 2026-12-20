@@ -19,3 +19,4 @@ input[type="submit"], button { box-shadow: 0 0 0 3px #3255a4, 4px 4px 0 3px #ffe
 .rowb td, .group_torrent td { background: #ffd9ec; }
 tbody tr:not(.colhead):not(.colhead_dark):hover > td { background: #ffe800; color: #23306b; }
 tbody tr:not(.colhead):not(.colhead_dark):hover > td a { color: #23306b; }
+h1 a, h2 a { text-shadow: none; }

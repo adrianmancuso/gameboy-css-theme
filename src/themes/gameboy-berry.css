@@ -1,0 +1,14 @@
+/* Game Boy berry: a four-tone purple screen, pixel fonts, LCD scanlines. */
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap");
+:root {
+  --bg: #eadcff; --ink: #2a0f3d; --soft: #c3a3ec; --mid: #6b3fa0; --on-mid: #eadcff;
+  --head: #2a0f3d; --on-head: #eadcff; --dim: #c3a3ec;
+  --display: "Press Start 2P", monospace;
+  --body: "VT323", "Courier New", monospace; /* narrow pixel font keeps tables readable */
+  --bsize: 18px; --ds: 1;
+  --edge: 0 -4px 0 0 #2a0f3d, 0 4px 0 0 #2a0f3d, -4px 0 0 0 #2a0f3d, 4px 0 0 0 #2a0f3d; /* stepped pixel corner */
+  --lift: 4px 4px 0 4px #2a0f3d;
+  --overlay: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(42,15,61,.07) 2px 3px);
+}
+body { -webkit-font-smoothing: none; }
+img { image-rendering: pixelated; }

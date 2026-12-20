@@ -1,0 +1,22 @@
+/* Riso grape: purple and green on paper with sunflower highlights. */
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Karla:wght@400;700&display=swap");
+:root {
+  --bg: #f7f3ea; --ink: #2b1640; --soft: #d9f2e3; --mid: #008a4b; --on-mid: #fff;
+  --head: #6b3fa0; --on-head: #f7f3ea; --dim: #ffd23f;
+  --display: "Archivo Black", Impact, sans-serif;
+  --body: "Karla", Helvetica, sans-serif;
+  --bsize: 16px; --ds: 1.35;
+  --edge: 0 0 0 3px #6b3fa0, 5px 5px 0 3px #00a95c; /* pink layer printed a little off */
+  --lift: 0 0 0 0 transparent;
+  --overlay: radial-gradient(rgba(43,22,64,.07) 1px, transparent 1.2px) 0 0 / 4px 4px;
+}
+h1, h2, h3 { color: #6b3fa0; text-shadow: 3px 2px 0 #00a95c; }
+#header h1, #header h2 { color: #f7f3ea; }
+#menu li a:hover { background: #ffd23f; color: #2b1640; }
+a:hover { background: #ffd23f; color: #2b1640; }
+#header a:hover { background: #ffd23f; color: #2b1640; }
+input[type="submit"], button { box-shadow: 0 0 0 3px #6b3fa0, 4px 4px 0 3px #ffd23f; }
+.rowb td, .group_torrent td { background: #d9f2e3; }
+tbody tr:not(.colhead):not(.colhead_dark):hover > td { background: #ffd23f; color: #2b1640; }
+tbody tr:not(.colhead):not(.colhead_dark):hover > td a { color: #2b1640; }
+h1 a, h2 a { text-shadow: none; }

@@ -97,16 +97,22 @@ input[type="submit"]:active, input[type="button"]:active, button:active { transf
   background: var(--head);
   color: var(--on-head);
   box-shadow: var(--edge);
+  display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 16px;
 }
+#header > * { grid-column: 1 / -1; }
+#header > #logo, #header > #userinfo { grid-column: auto; }
 #header a { color: var(--on-head); }
 #header a:hover { background: var(--on-head); color: var(--head); }
-#logo { float: left; margin-right: 16px; }
+#logo { margin: 0; }
 #logo a { display: block; font: calc(16px * var(--ds)) var(--display); }
 #logo a:empty::before { content: "\25B2"; } /* logo link has no text; give it a glyph */
 
-/* user info: each list becomes one horizontal row */
-#userinfo { font: calc(9px * var(--ds))/2 var(--display); }
-#userinfo ul { list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-wrap: wrap; gap: 0 14px; }
+/* user info: four lists on two rows: account + inbox links, then stats + upload links */
+#userinfo { font: calc(9px * var(--ds))/1.9 var(--display); display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 24px; }
+#userinfo ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 12px; }
+#userinfo_username { order: 1; } #userinfo_minor { order: 2; justify-content: flex-end; }
+#userinfo_stats { order: 3; } #userinfo_major { order: 4; justify-content: flex-end; }
+#userinfo_minor { font-size: .85em; }
 #userinfo .stat, #userinfo_stats li { color: var(--dim); }
 
 /* main menu */

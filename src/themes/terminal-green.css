@@ -1,0 +1,18 @@
+/* Green phosphor: glowing green text on a dark tube, scanlines and a soft vignette. */
+@import url("https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:wght@400;600&display=swap");
+:root {
+  --bg: #03160a; --ink: #3dff7a; --soft: #082a14; --mid: #9dffb8; --on-mid: #03160a;
+  --head: #3dff7a; --on-head: #03160a; --dim: #106b31;
+  --display: "VT323", monospace;
+  --body: "IBM Plex Mono", Menlo, monospace;
+  --bsize: 15px; --ds: 2;
+  --edge: 0 0 0 2px #3dff7a;
+  --lift: 0 0 10px 0 rgba(61,255,122,.45);
+  --glow: 0 0 3px rgba(61,255,122,.55);
+  --overlay: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0,0,0,.22) 2px 3px),
+             radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,.55));
+}
+#header, .head, tr.colhead td, #footer { text-shadow: none; }
+#menu li a:hover::before { content: ">"; }
+h2::before { content: "> "; }
+input, textarea, select { caret-color: #3dff7a; }

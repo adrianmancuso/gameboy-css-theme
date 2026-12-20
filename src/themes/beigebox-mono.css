@@ -1,0 +1,21 @@
+/* Mono desktop: a 1-bit desktop. Black on white, dithered wallpaper, striped title bars. */
+@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap");
+:root {
+  --bg: #fff; --ink: #000; --soft: #e8e8e8; --mid: #000; --on-mid: #fff;
+  --head: #000; --on-head: #fff; --dim: #fff;
+  --display: "Pixelify Sans", Geneva, sans-serif;
+  --body: Geneva, Verdana, sans-serif;
+  --bsize: 14px; --ds: 1.4;
+  --edge: 0 0 0 2px #000, 3px 3px 0 2px #000;
+  --lift: 0 0 0 0 transparent;
+}
+html, body { background: #fff repeating-conic-gradient(#000 0 25%, #fff 0 50%) 0 0 / 2px 2px; }
+#content { background: #fff; box-shadow: var(--edge); padding: 12px; margin: 0 4px; }
+/* striped title bar with a white band behind the text */
+.head, tr.colhead td { background: linear-gradient(#fff, #fff) 0 50% / 100% 60% no-repeat, repeating-linear-gradient(#fff 0 2px, #000 2px 3px); color: #000; }
+a { text-decoration: underline; }
+#header a, #menu a { text-decoration: none; }
+#index #nav_index a, #torrents #nav_torrents a, #forums #nav_forums a { background: #fff; color: #000; }
+h2 { text-transform: none; }
+.rowb td, .group_torrent td { background: #efefef; }
+#userinfo { font-family: var(--body); font-size: 13px; } /* the pixel font garbles small digits */

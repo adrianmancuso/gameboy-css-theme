@@ -1,0 +1,18 @@
+/* Ice terminal: cool white-blue phosphor on a midnight tube. */
+@import url("https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:wght@400;600&display=swap");
+:root {
+  --bg: #0a1120; --ink: #cfe6ff; --soft: #142139; --mid: #7fd0ff; --on-mid: #0a1120;
+  --head: #cfe6ff; --on-head: #0a1120; --dim: #2c4a73;
+  --display: "VT323", monospace;
+  --body: "IBM Plex Mono", Menlo, monospace;
+  --bsize: 15px; --ds: 2;
+  --edge: 0 0 0 2px #cfe6ff;
+  --lift: 0 0 10px 0 rgba(150,205,255,.45);
+  --glow: 0 0 3px rgba(150,205,255,.55);
+  --overlay: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0,0,0,.22) 2px 3px),
+             radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,.55));
+}
+#header, .head, tr.colhead td, #footer { text-shadow: none; }
+#menu li a:hover::before { content: ">"; }
+h2::before { content: "> "; }
+input, textarea, select { caret-color: #cfe6ff; }

@@ -1,0 +1,14 @@
+/* Game Boy pocket: grey-olive screen, pixel fonts, LCD scanlines. */
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap");
+:root {
+  --bg: #c4cfa1; --ink: #1f1f1f; --soft: #8b956d; --mid: #4d533c; --on-mid: #c4cfa1;
+  --head: #1f1f1f; --on-head: #c4cfa1; --dim: #8b956d;
+  --display: "Press Start 2P", monospace;
+  --body: "VT323", "Courier New", monospace; /* narrow pixel font keeps tables readable */
+  --bsize: 18px; --ds: 1;
+  --edge: 0 -4px 0 0 #1f1f1f, 0 4px 0 0 #1f1f1f, -4px 0 0 0 #1f1f1f, 4px 0 0 0 #1f1f1f; /* stepped pixel corner */
+  --lift: 4px 4px 0 4px #1f1f1f;
+  --overlay: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(31,31,31,.07) 2px 3px);
+}
+body { -webkit-font-smoothing: none; }
+img { image-rendering: pixelated; }
