@@ -99,9 +99,10 @@ input[type="submit"]:active, input[type="button"]:active, button:active { transf
   color: var(--on-head);
   box-shadow: var(--edge);
   /* like the site's own header: logo left; account + inbox strip; full-width menu; search beside stats */
-  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 16px;
-  grid-template-areas: "logo user user" "logo menu menu" "logo search stats" "logo alerts major";
+  display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 4px 16px;
+  grid-template-areas: "logo user minor minor" "logo menu menu menu" "logo search search stats" "logo alerts alerts major";
 }
+#header > *, #userinfo > ul { min-width: 0; } /* let long link lists wrap instead of pushing off the edge */
 #header a { color: var(--on-head); }
 #header a:hover { background: var(--on-head); color: var(--head); }
 #logo { grid-area: logo; margin: 0; align-self: stretch; display: flex; align-items: center; }
@@ -110,9 +111,8 @@ input[type="submit"]:active, input[type="button"]:active, button:active { transf
 
 #userinfo { display: contents; font: calc(9px * var(--ds))/1.7 var(--display); }
 #userinfo ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 12px; }
-/* shortcut: username and inbox links share one row and would overlap below ~760px wide; the mobile layout stacks them first */
-#userinfo_username { grid-area: user; justify-self: start; }
-#userinfo_minor { grid-area: user; justify-self: end; justify-content: flex-end; font-size: .85em; }
+#userinfo_username { grid-area: user; }
+#userinfo_minor { grid-area: minor; justify-content: flex-end; font-size: .85em; }
 #userinfo_stats { grid-area: stats; max-width: 320px; justify-content: flex-end; font-size: .85em; }
 #userinfo_major { grid-area: major; justify-content: flex-end; }
 #userinfo .stat, #userinfo_stats li { color: var(--dim); }
@@ -136,7 +136,11 @@ input[type="submit"]:active, input[type="button"]:active, button:active { transf
 #searchbars ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; }
 #searchbars li { position: relative; }
 #searchbars form { display: inline; }
-#searchbars input { width: 96px; margin: 3px; padding-top: 2px; padding-bottom: 2px; }
+/* plain fields on the header colour, so they read as search boxes, not buttons */
+#searchbars input { width: 96px; margin: 3px; padding: 2px 4px; background: transparent; color: var(--on-head);
+  box-shadow: inset 0 -2px 0 var(--on-head); border: 0; }
+#searchbars input::placeholder { color: var(--on-head); opacity: .65; }
+#searchbars input:focus { outline: 2px solid var(--on-head); outline-offset: 2px; }
 #searchbars ul li ul { display: block; position: absolute; top: 100%; left: 0; z-index: 1000; min-width: 220px;
   background: var(--bg); box-shadow: var(--edge); white-space: nowrap; }
 #searchbars ul li ul li { display: block; padding: 3px 6px; color: var(--ink); }
@@ -272,3 +276,5 @@ input[type="submit"]:active, button:active { transform: none; box-shadow: inset 
 .rowa td { background: #3a3a52; }
 .rowb td, .group_torrent td { background: #32324a; }
 #userinfo { font-family: var(--body); font-size: 13px; } /* the pixel font garbles small digits */
+#searchbars input { background: #23233a; color: #ececf6; box-shadow: inset 1px 1px #1e1e2c, inset -1px -1px #6c6c92, inset 2px 2px #07070d, inset -2px -2px #56567a; }
+#searchbars input::placeholder { color: #9a9ab8; opacity: 1; }

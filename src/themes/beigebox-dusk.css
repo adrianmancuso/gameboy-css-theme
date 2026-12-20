@@ -24,3 +24,5 @@ input[type="submit"]:active, button:active { transform: none; box-shadow: inset 
 .rowa td { background: #3a3a52; }
 .rowb td, .group_torrent td { background: #32324a; }
 #userinfo { font-family: var(--body); font-size: 13px; } /* the pixel font garbles small digits */
+#searchbars input { background: #23233a; color: #ececf6; box-shadow: inset 1px 1px #1e1e2c, inset -1px -1px #6c6c92, inset 2px 2px #07070d, inset -2px -2px #56567a; }
+#searchbars input::placeholder { color: #9a9ab8; opacity: 1; }
