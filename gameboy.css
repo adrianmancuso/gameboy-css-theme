@@ -1,0 +1,130 @@
+/* Game Boy (DMG-01) theme: four-shade green palette, pixel font, chunky pixel borders.
+   Generic selectors because the site's markup is unknown; !important beats the site's own styles. */
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
+
+:root {
+  --gb-darkest: #0f380f;
+  --gb-dark:    #306230;
+  --gb-light:   #8bac0f;
+  --gb-lightest:#9bbc0f;
+  --gb-font: "Press Start 2P", "Courier New", monospace;
+  /* 4px stepped "pixel" border */
+  --gb-border:
+    0 -4px 0 0 var(--gb-darkest), 0 4px 0 0 var(--gb-darkest),
+    -4px 0 0 0 var(--gb-darkest), 4px 0 0 0 var(--gb-darkest);
+}
+
+*, *::before, *::after {
+  font-family: var(--gb-font) !important;
+  border-radius: 0 !important;
+  text-shadow: none !important;
+  transition: none !important; /* old hardware doesn't tween */
+}
+
+html, body {
+  background: var(--gb-lightest) !important;
+  color: var(--gb-darkest) !important;
+  font-size: 11px !important;
+  line-height: 1.8 !important;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+
+/* LCD scanlines over everything; pointer-events:none keeps the page clickable */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99999;
+  background: repeating-linear-gradient(
+    to bottom, transparent 0 2px, rgba(15, 56, 15, 0.08) 2px 3px);
+}
+
+/* Containers become LCD panels */
+header, nav, footer, aside, main, section, article,
+table, fieldset, dialog, .card, .panel, .box, .container, .content {
+  background: var(--gb-lightest) !important;
+  color: var(--gb-darkest) !important;
+  border: none !important;
+  box-shadow: var(--gb-border) !important;
+  margin: 8px !important;
+}
+
+header, nav, footer, thead, th {
+  background: var(--gb-darkest) !important;
+  color: var(--gb-lightest) !important;
+}
+header *, nav *, footer *, th * { color: var(--gb-lightest) !important; }
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--gb-darkest) !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  line-height: 1.6 !important;
+}
+h1 { font-size: 18px !important; }
+h2 { font-size: 14px !important; }
+h3, h4, h5, h6 { font-size: 12px !important; }
+
+a { color: var(--gb-dark) !important; text-decoration: none !important; }
+a:hover, a:focus { background: var(--gb-darkest) !important; color: var(--gb-lightest) !important; }
+a:hover::before { content: "\25B6 "; } /* ▶ menu cursor */
+
+/* Tables */
+table { border-collapse: separate !important; border-spacing: 0 !important; }
+th, td { padding: 6px 10px !important; border: none !important; }
+tr:nth-child(even) td { background: var(--gb-light) !important; }
+tr:hover td { background: var(--gb-dark) !important; color: var(--gb-lightest) !important; }
+tr:hover td a { color: var(--gb-lightest) !important; }
+
+/* Buttons: raised A/B-button look that presses down */
+button, input[type="submit"], input[type="button"], input[type="reset"], .btn, .button {
+  background: var(--gb-dark) !important;
+  color: var(--gb-lightest) !important;
+  border: none !important;
+  padding: 8px 12px !important;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: var(--gb-border), 4px 4px 0 4px var(--gb-darkest) !important;
+}
+button:hover, input[type="submit"]:hover, .btn:hover, .button:hover {
+  background: var(--gb-darkest) !important;
+}
+button:active, input[type="submit"]:active, .btn:active, .button:active {
+  transform: translate(4px, 4px);
+  box-shadow: var(--gb-border) !important;
+}
+
+/* Form fields */
+input, select, textarea {
+  background: var(--gb-light) !important;
+  color: var(--gb-darkest) !important;
+  border: none !important;
+  box-shadow: var(--gb-border) !important;
+  padding: 6px !important;
+  font-size: 10px !important;
+}
+input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible {
+  outline: 4px dashed var(--gb-darkest) !important;
+  outline-offset: 4px;
+}
+::placeholder { color: var(--gb-dark) !important; opacity: 1; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--gb-darkest); box-shadow: none !important; }
+
+/* Images: tint to the 4-colour screen and keep them blocky */
+img, video {
+  image-rendering: pixelated;
+  filter: grayscale(1) sepia(1) hue-rotate(40deg) saturate(2.5) brightness(0.8) contrast(1.2);
+}
+
+hr { border: none !important; height: 4px; background: var(--gb-darkest) !important; }
+code, pre, kbd { background: var(--gb-darkest) !important; color: var(--gb-lightest) !important; padding: 2px 4px; }
+progress, meter { accent-color: var(--gb-dark); height: 12px; }
+
+::selection { background: var(--gb-darkest); color: var(--gb-lightest); }
+
+/* Chunky pixel scrollbar */
+::-webkit-scrollbar { width: 16px; height: 16px; background: var(--gb-light); }
+::-webkit-scrollbar-thumb { background: var(--gb-dark); border: 4px solid var(--gb-light); }
+* { scrollbar-color: var(--gb-dark) var(--gb-light); }
