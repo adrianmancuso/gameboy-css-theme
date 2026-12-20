@@ -1,0 +1,21 @@
+/* Riso: fluoro pink and blue on paper, slightly misregistered, with print grain. */
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Karla:wght@400;700&display=swap");
+:root {
+  --bg: #f7f3ea; --ink: #23306b; --soft: #ffd9ec; --mid: #e0338f; --on-mid: #fff;
+  --head: #3255a4; --on-head: #f7f3ea; --dim: #ffe800;
+  --display: "Archivo Black", Impact, sans-serif;
+  --body: "Karla", Helvetica, sans-serif;
+  --bsize: 16px; --ds: 1.35;
+  --edge: 0 0 0 3px #3255a4, 5px 5px 0 3px #ff48b0; /* pink layer printed a little off */
+  --lift: 0 0 0 0 transparent;
+  --overlay: radial-gradient(rgba(35,48,107,.07) 1px, transparent 1.2px) 0 0 / 4px 4px;
+}
+h1, h2, h3 { color: #3255a4; text-shadow: 3px 2px 0 #ff48b0; }
+#header h1, #header h2 { color: #f7f3ea; }
+#menu li a:hover { background: #ffe800; color: #23306b; }
+a:hover { background: #ffe800; color: #23306b; }
+#header a:hover { background: #ffe800; color: #23306b; }
+input[type="submit"], button { box-shadow: 0 0 0 3px #3255a4, 4px 4px 0 3px #ffe800; }
+.rowb td, .group_torrent td { background: #ffd9ec; }
+tbody tr:not(.colhead):not(.colhead_dark):hover > td { background: #ffe800; color: #23306b; }
+tbody tr:not(.colhead):not(.colhead_dark):hover > td a { color: #23306b; }

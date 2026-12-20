@@ -1,0 +1,14 @@
+/* Game Boy: four greens, pixel fonts, LCD scanlines. */
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap");
+:root {
+  --bg: #9bbc0f; --ink: #0f380f; --soft: #8bac0f; --mid: #306230; --on-mid: #9bbc0f;
+  --head: #0f380f; --on-head: #9bbc0f; --dim: #8bac0f;
+  --display: "Press Start 2P", monospace;
+  --body: "VT323", "Courier New", monospace; /* narrow pixel font keeps tables readable */
+  --bsize: 18px; --ds: 1;
+  --edge: 0 -4px 0 0 #0f380f, 0 4px 0 0 #0f380f, -4px 0 0 0 #0f380f, 4px 0 0 0 #0f380f; /* stepped pixel corner */
+  --lift: 4px 4px 0 4px #0f380f;
+  --overlay: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(15,56,15,.07) 2px 3px);
+}
+body { -webkit-font-smoothing: none; }
+img { image-rendering: pixelated; }

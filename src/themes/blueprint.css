@@ -1,0 +1,23 @@
+/* Blueprint: white linework on drafting blue, grid paper, hand-lettered headings. */
+@import url("https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Space+Mono:wght@400;700&display=swap");
+:root {
+  --bg: #1f528f; --ink: #f2f7ff; --soft: #2a62a6; --mid: #ffe066; --on-mid: #163d6e;
+  --head: #163d6e; --on-head: #ffffff; --dim: #9cc3f0;
+  --display: "Architects Daughter", "Comic Sans MS", cursive;
+  --body: "Space Mono", Menlo, monospace;
+  --bsize: 14px; --ds: 1.6;
+  --edge: 0 0 0 2px #f2f7ff, 0 0 0 6px #1f528f, 0 0 0 7px rgba(242,247,255,.45); /* double line like a drawing border */
+  --lift: 0 0 0 0 transparent;
+}
+html, body {
+  background-color: #1f528f;
+  background-image:
+    linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+}
+h2 { text-transform: none; border-bottom: 2px dashed #f2f7ff; padding-bottom: 4px; }
+a:hover { background: #ffe066; color: #163d6e; }
+input[type="submit"], button { text-transform: none; }

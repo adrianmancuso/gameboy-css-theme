@@ -1,0 +1,26 @@
+/* Beige box: a 90s desktop. Teal wallpaper, grey bevelled windows, blue title bars. */
+@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap");
+:root {
+  --bg: #c0c0c0; --ink: #000; --soft: #ffffff; --mid: #000080; --on-mid: #fff;
+  --head: #000080; --on-head: #fff; --dim: #c0c0c0;
+  --display: "Pixelify Sans", Tahoma, sans-serif;
+  --body: Tahoma, Verdana, "Segoe UI", sans-serif;
+  --bsize: 14px; --ds: 1.4;
+  --edge: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  --lift: 0 0 0 0 transparent;
+}
+html, body { background: #008080; }
+#content { background: #c0c0c0; box-shadow: var(--edge); padding: 12px; margin: 0 4px; }
+#header, .head, tr.colhead td, #footer { background: linear-gradient(90deg, #000080, #1084d0); }
+#header { box-shadow: none; }
+#menu { border-top-color: #1084d0; }
+#index #nav_index a, #torrents #nav_torrents a, #forums #nav_forums a { box-shadow: var(--edge); }
+h2 { text-transform: none; }
+input, select, textarea { background: #fff; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff, inset 2px 2px #0a0a0a, inset -2px -2px #dfdfdf; }
+input[type="submit"], input[type="button"], button { background: #c0c0c0; color: #000; text-transform: none; box-shadow: var(--edge); }
+input[type="submit"]:hover, button:hover { background: #c0c0c0; color: #000; }
+input[type="submit"]:active, button:active { transform: none; box-shadow: inset 1px 1px #0a0a0a, inset -1px -1px #fff, inset 2px 2px #808080; }
+.box, table { background: #c0c0c0; }
+.rowa td { background: #c0c0c0; }
+.rowb td, .group_torrent td { background: #d4d4d4; }
+#userinfo { font-family: var(--body); font-size: 13px; } /* the pixel font garbles small digits */

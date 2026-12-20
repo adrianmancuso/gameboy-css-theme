@@ -1,0 +1,20 @@
+/* Paperback: an old orange-banded novel. Cream pages, bold serif, black rules. */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Literata:opsz,wght@7..72,400;7..72,700&display=swap");
+:root {
+  --bg: #f4ecd9; --ink: #1d1a17; --soft: #eadfc4; --mid: #b4410e; --on-mid: #fff8ec;
+  --head: #e8611f; --on-head: #1d1a17; --dim: #1d1a17;
+  --display: "Playfair Display", Georgia, serif;
+  --body: "Literata", Georgia, serif;
+  --bsize: 16px; --ds: 1.45;
+  --edge: 0 0 0 2px #1d1a17;
+  --lift: 3px 3px 0 0 #1d1a17;
+  --overlay: radial-gradient(rgba(80,50,10,.05) 1px, transparent 1.5px) 0 0 / 3px 3px;
+}
+/* the cream band between orange stripes, like the cover */
+#menu { background: #f4ecd9; margin: 8px -12px; padding: 6px 12px; border-top: 3px solid #1d1a17; border-bottom: 3px solid #1d1a17; }
+#userinfo, #menu { font-weight: 900; }
+#header #menu a { color: #1d1a17; }
+#index #nav_index a, #torrents #nav_torrents a, #forums #nav_forums a { background: #1d1a17; color: #f4ecd9 !important; }
+h2 { text-transform: none; font-style: italic; border-bottom: 2px solid #1d1a17; }
+.head, tr.colhead td { color: #1d1a17; }
+a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }

@@ -1,9 +1,17 @@
-# Game Boy CSS theme
+# Retro CSS themes for Gazelle-based sites
 
-A drop-in stylesheet that gives any site a Game Boy (DMG) look: four-shade green palette, pixel font, chunky borders, scanlines.
+Drop-in user stylesheets. Each file is complete (layout included), so paste its link into the site's external stylesheet setting.
 
-Link it:
+| Theme | File |
+|---|---|
+| Game Boy | `gameboy.css` |
+| Riso | `riso.css` |
+| Amber CRT | `amber.css` |
+| Blueprint | `blueprint.css` |
+| Beige box | `beigebox.css` |
+| Paperback | `paperback.css` |
+| Synthwave | `synthwave.css` |
 
-```
-https://cdn.jsdelivr.net/gh/adrianmancuso/gameboy-css-theme@main/gameboy.css
-```
+Link: `https://cdn.jsdelivr.net/gh/adrianmancuso/gameboy-css-theme@<commit>/<file>`
+
+Edit `src/base.css` (shared layout) or `src/themes/*.css`, then run `./build.sh`.
